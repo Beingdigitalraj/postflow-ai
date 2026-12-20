@@ -2328,7 +2328,19 @@ function deviceId() {
   return state.deviceId;
 }
 async function server(body) {
-  const activeHook = (localStorage.getItem('flowai_webhook_url') || localStorage.getItem('webhook_url') || document.getElementById('adminWebhookInput')?.value || document.getElementById('webhookUrlInput')?.value || DEFAULT_HOOK).trim(); if (!activeHook) throw new Error('No webhook configured'); const res = await fetch(activeHook, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+  const activeHook = (localStorage.getItem('flowai_webhook_url') || localStorage.getItem('webhook_url') || document.getElementById('adminWebhookInput')?.value || document.getElementById('webhookUrlInput')?.value || DEFAULT_HOOK).trim(); if (!activeHook) throw new Error('No webhook configured'); let res;
+  try {
+    res = await fetch(activeHook, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+  } catch (_) {
+    res = null;
+  }
+  if (!res || !res.ok || res.status === 405) {
+    const q = new URLSearchParams();
+    if (body && body.action) q.set('action', String(body.action));
+    if (body && body.prompt) q.set('prompt', String(body.prompt).slice(0, 1500));
+    if (body && body.system) q.set('system', String(body.system).slice(0, 800));
+    res = await fetch(activeHook + (activeHook.includes('?') ? '&' : '?') + q.toString(), { cache: 'no-store' });
+  }
   return res.json();
 }
 const say = (id, text) => { document.getElementById(id).textContent = text; };
