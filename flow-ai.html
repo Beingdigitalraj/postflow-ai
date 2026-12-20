@@ -1574,6 +1574,7 @@ function saveAdminEngineSetup() {
   try {
     localStorage.setItem('flowai_openrouter_key', finalKey);
     localStorage.setItem('openrouter_api_key', finalKey);
+    localStorage.setItem('flow_or_key', finalKey);
   } catch (e) {}
   saveState();
   const msg = document.getElementById('adminSavedMsg');
