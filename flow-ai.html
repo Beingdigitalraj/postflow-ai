@@ -1563,15 +1563,23 @@ function savePanelApiKey(planTier) {
 function saveAdminEngineSetup() {
   const kVal = (document.getElementById('adminOpenRouterInput')?.value || '').trim();
   const wVal = (document.getElementById('adminWebhookInput')?.value || '').trim();
-  state.openrouterKey = kVal || DEFAULT_OPENROUTER_KEY;
+  const fallbackKey = (typeof DEFAULT_OPENROUTER_KEY !== 'undefined' ? DEFAULT_OPENROUTER_KEY : '');
+  const finalKey = kVal || fallbackKey || '';
+  state.openrouterKey = finalKey;
   state.webhookUrl = wVal;
   const mainKey = document.getElementById('openrouterKeyInput');
   const mainHook = document.getElementById('webhookUrlInput');
-  if (mainKey) mainKey.value = state.openrouterKey;
-  if (mainHook) mainHook.value = state.webhookUrl;
+  if (mainKey) mainKey.value = finalKey;
+  if (mainHook) mainHook.value = wVal;
+  try {
+    localStorage.setItem('flowai_openrouter_key', finalKey);
+    localStorage.setItem('openrouter_api_key', finalKey);
+  } catch (e) {}
   saveState();
   const msg = document.getElementById('adminSavedMsg');
-  if (msg) msg.textContent = 'Admin OpenRouter & Webhook configuration saved ✔️';
+  if (msg) msg.textContent = finalKey
+    ? 'Admin OpenRouter & Webhook configuration saved ✔️'
+    : 'Webhook saved; OpenRouter key is empty ⚠️';
   testLiveConnection(true);
 }
 
