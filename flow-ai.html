@@ -999,7 +999,7 @@ button:hover::after,.btn:hover::after,.card:hover::after,.hero-card:hover::after
       Connect your Google Apps Script Webhook URL (<code>/exec</code>) so live AI works for users via your sheet/script workflow, or enter an OpenRouter API key stored locally in your browser. Smart multi-language fallback runs automatically if needed.
     </p>
     <label for="webhookUrlInput">Google Apps Script / Automation Webhook URL (optional)</label>
-    <input type="url" id="webhookUrlInput" placeholder="https://script.google.com/macros/s/.../exec">
+    <input type="url" id="webhookUrlInput" placeholder="https://script.google.com/macros/s/AKfycbxSrzR03Bdu1ghqUkLWkMOvQc98SnFfoJA4SLOkqJ_0Fz0s0Aq4msLM0U28jhuKpNSy/exec">
     <div class="row" style="margin-top:8px;">
       <button type="button" class="btn btn-sm" onclick="toggleAppsScriptGuide()">How to Get Webhook URL (Apps Script Code)</button>
       <button type="button" class="btn btn-sm" onclick="testLiveConnection(true)">🔌 Test Live Webhook / AI</button>
@@ -1021,7 +1021,7 @@ button:hover::after,.btn:hover::after,.card:hover::after,.hero-card:hover::after
     .setMimeType(ContentService.MimeType.JSON);
 }</code>
 3. Click <strong>Deploy</strong> &rarr; <strong>New deployment</strong> &rarr; Type: <strong>Web app</strong> &rarr; Execute as: <strong>Me</strong> &rarr; Who has access: <strong>Anyone</strong>.
-4. Copy the generated <code>https://script.google.com/macros/s/.../exec</code> URL and paste it above.</div>
+4. Copy the generated <code>https://script.google.com/macros/s/AKfycbxSrzR03Bdu1ghqUkLWkMOvQc98SnFfoJA4SLOkqJ_0Fz0s0Aq4msLM0U28jhuKpNSy/exec</code> URL and paste it above.</div>
 
     <label for="openrouterKeyInput">OpenRouter API Key (Saved locally in browser)</label>
     <input type="password" id="openrouterKeyInput" placeholder="sk-or-v1-...">
@@ -1183,7 +1183,7 @@ button:hover::after,.btn:hover::after,.card:hover::after,.hero-card:hover::after
         <input type="password" id="adminOpenRouterInput" placeholder="sk-or-v1-...">
 
         <label for="adminWebhookInput" style="margin-top:8px;">🔗 Webhook URL (Apps Script / n8n / Make)</label>
-        <input type="url" id="adminWebhookInput" placeholder="https://script.google.com/macros/s/.../exec">
+        <input type="url" id="adminWebhookInput" placeholder="https://script.google.com/macros/s/AKfycbxSrzR03Bdu1ghqUkLWkMOvQc98SnFfoJA4SLOkqJ_0Fz0s0Aq4msLM0U28jhuKpNSy/exec">
 
         <div class="row" style="margin-top:10px;">
           <button type="button" class="btn btn-sm" onclick="saveAdminEngineSetup()">Save Admin AI &amp; Webhook</button>
@@ -1202,7 +1202,7 @@ try { for (const k of Object.keys(localStorage)) { const v = JSON.parse(localSto
 const FREE_TRY_LIMIT = 10;
 const STORAGE_KEY = 'postflow_hutu_global_state_v2';
 const DEFAULT_OPENROUTER_KEY = '';
-const DEFAULT_HOOK = 'https://script.google.com/macros/s/AKfycbyM6hsSGkfETIhwrhhjd4Sv0QSoqPW92U821bj_laaHXGmRU0boDN1wRGDIUQ2TfcyT/exec';
+const DEFAULT_HOOK = 'https://script.google.com/macros/s/AKfycbxSrzR03Bdu1ghqUkLWkMOvQc98SnFfoJA4SLOkqJ_0Fz0s0Aq4msLM0U28jhuKpNSy/exec';
 
 function flowAiHasOpenRouterKey() {
   try {
@@ -5220,7 +5220,7 @@ header .live-net-badge.fallback{background:#dc2626}
       const box = mkEl("div", "flow-connect");
       box.appendChild(mkEl("strong", "", "🔌 Apna AI connect karo (optional)"));
       box.appendChild(mkEl("p", "muted", "Apna Apps Script link jodo. Na chale to admin ka default AI chalega."));
-      const inp = mkEl("input"); inp.type = "url"; inp.placeholder = "https://script.google.com/macros/s/.../exec"; inp.value = getHook();
+      const inp = mkEl("input"); inp.type = "url"; inp.placeholder = "https://script.google.com/macros/s/AKfycbxSrzR03Bdu1ghqUkLWkMOvQc98SnFfoJA4SLOkqJ_0Fz0s0Aq4msLM0U28jhuKpNSy/exec"; inp.value = getHook();
       const msg = mkEl("div", "", "");
       const say2 = t => { msg.textContent = t; };
       const row = mkEl("div", "row");
