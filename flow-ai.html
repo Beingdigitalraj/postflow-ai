@@ -6347,20 +6347,28 @@ header .live-net-badge.fallback{background:#dc2626}
       const wPlat = platSel.closest("div") || platSel.parentElement;
       if (wLang && wPlat && wLang !== wPlat && wLang.parentElement) {
         let lpRow = document.getElementById("flowLpRowV23");
+        const safeInsertBefore = (parent, node, ref) => {
+          if (!parent || !node || node === parent || node.contains(parent)) return false;
+          const anchor = (ref && ref.parentNode === parent) ? ref : null;
+          parent.insertBefore(node, anchor);
+          return true;
+        };
         if (!lpRow) {
           lpRow = document.createElement("div");
           lpRow.id = "flowLpRowV23";
           lpRow.className = "flow-lp-row-v23";
-          wLang.parentElement.insertBefore(lpRow, wLang);
+          safeInsertBefore(wLang.parentElement, lpRow, wLang);
         }
-        if (wLang.parentElement !== lpRow) lpRow.appendChild(wLang);
-        if (wPlat.parentElement !== lpRow) lpRow.appendChild(wPlat);
+        if (wLang.parentElement !== lpRow && !wLang.contains(lpRow)) lpRow.appendChild(wLang);
+        if (wPlat.parentElement !== lpRow && !wPlat.contains(lpRow)) lpRow.appendChild(wPlat);
 
         if (topicInp) {
           const wTopic = topicInp.closest("div") || topicInp.parentElement;
-          if (wTopic && wTopic !== lpRow && lpRow.parentElement) {
+          if (wTopic && wTopic !== lpRow && !wTopic.contains(lpRow) && !lpRow.contains(wTopic) && lpRow.parentElement) {
             wTopic.classList.add("flow-topic-row-v23");
-            if (lpRow.nextElementSibling !== wTopic) lpRow.parentElement.insertBefore(wTopic, lpRow.nextElementSibling);
+            if (lpRow.nextElementSibling !== wTopic) {
+              safeInsertBefore(lpRow.parentElement, wTopic, lpRow.nextElementSibling);
+            }
           }
         }
       }
