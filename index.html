@@ -754,7 +754,7 @@ button:hover::after,.btn:hover::after,.card:hover::after,.hero-card:hover::after
       Active plan: <strong>Free Starter</strong> — <strong>10 Free Live Tries</strong> for Live AI Writing, Caption &amp; Hashtag, Prompt &amp; AI Video Script for <strong>Flow AI Video Builder</strong>. ₹499 &amp; ₹999 panels remain neatly hidden until upgraded/unlocked.
     </p>
     <div style="margin-bottom:12px;">
-      <label for="freePanelTopicInput">✍️ Free Panel Topic Box (10 Free Live AI Writing Tries • OpenRouter Default Ready)</label>
+      <label for="freePanelTopicInput">✍️ Free Panel Topic Box (10 Free Live AI Writing Tries • Gemini Default Ready)</label>
       <div class="row">
         <input type="text" id="freePanelTopicInput" placeholder="Enter topic (e.g., Business growth, Motivation, Reel idea)...">
         <button type="button" class="btn btn-sm" onclick="runFreePanelTopic()">Generate Live AI</button>
@@ -824,9 +824,9 @@ button:hover::after,.btn:hover::after,.card:hover::after,.hero-card:hover::after
       </div>
     </div>
     <div style="margin-top:10px;">
-      <label for="apiKey499Input">🔑 ₹499 Panel OpenRouter API Key (Optional Override — Default OpenRouter Active)</label>
+      <label for="apiKey499Input">🔑 ₹499 Panel Gemini API Key (Optional Override — Default Gemini Active)</label>
       <div class="row">
-        <input type="password" id="apiKey499Input" placeholder="sk-or-v1-... (blank uses default OpenRouter)">
+        <input type="password" id="apiKey499Input" placeholder="AIzaSy... (server Script Properties me rakhein) (blank uses default Gemini)">
         <button type="button" class="btn btn-sm" onclick="savePanelApiKey('499')">Save API Key</button>
       </div>
     </div>
@@ -845,9 +845,9 @@ button:hover::after,.btn:hover::after,.card:hover::after,.hero-card:hover::after
     <label for="workflowGoal">✍️ Auto Post Work Flow / Flow AI Video Script Goal</label>
     <input type="text" id="workflowGoal" placeholder="e.g., 7-day automated funnel + Flow AI video script hooks">
     <div style="margin-top:10px;">
-      <label for="apiKey999Input">🔑 ₹999 Lifetime Panel OpenRouter API Key (Optional Override — Default OpenRouter Active)</label>
+      <label for="apiKey999Input">🔑 ₹999 Lifetime Panel Gemini API Key (Optional Override — Default Gemini Active)</label>
       <div class="row">
-        <input type="password" id="apiKey999Input" placeholder="sk-or-v1-... (blank uses default OpenRouter)">
+        <input type="password" id="apiKey999Input" placeholder="AIzaSy... (server Script Properties me rakhein) (blank uses default Gemini)">
         <button type="button" class="btn btn-sm" onclick="savePanelApiKey('999')">Save API Key</button>
       </div>
     </div>
@@ -994,9 +994,9 @@ button:hover::after,.btn:hover::after,.card:hover::after,.hero-card:hover::after
   </div>
 
   <div class="card">
-    <h2>🔑 Live AI Webhook (Apps Script / Sheet) &amp; OpenRouter Settings</h2>
+    <h2>🔑 Live AI Webhook (Apps Script / Sheet) &amp; Gemini Settings</h2>
     <p class="muted" style="margin-bottom:8px;">
-      Connect your Google Apps Script Webhook URL (<code>/exec</code>) so live AI works for users via your sheet/script workflow, or enter an OpenRouter API key stored locally in your browser. Smart multi-language fallback runs automatically if needed.
+      Connect your Google Apps Script Webhook URL (<code>/exec</code>) so live AI works for users via your sheet/script workflow, or enter an Gemini API key stored locally in your browser. Smart multi-language fallback runs automatically if needed.
     </p>
     <label for="webhookUrlInput">Google Apps Script / Automation Webhook URL (optional)</label>
     <input type="url" id="webhookUrlInput" placeholder="https://script.google.com/macros/s/AKfycbxSrzR03Bdu1ghqUkLWkMOvQc98SnFfoJA4SLOkqJ_0Fz0s0Aq4msLM0U28jhuKpNSy/exec">
@@ -1023,8 +1023,8 @@ button:hover::after,.btn:hover::after,.card:hover::after,.hero-card:hover::after
 3. Click <strong>Deploy</strong> &rarr; <strong>New deployment</strong> &rarr; Type: <strong>Web app</strong> &rarr; Execute as: <strong>Me</strong> &rarr; Who has access: <strong>Anyone</strong>.
 4. Copy the generated <code>https://script.google.com/macros/s/AKfycbxSrzR03Bdu1ghqUkLWkMOvQc98SnFfoJA4SLOkqJ_0Fz0s0Aq4msLM0U28jhuKpNSy/exec</code> URL and paste it above.</div>
 
-    <label for="openrouterKeyInput">OpenRouter API Key (Saved locally in browser)</label>
-    <input type="password" id="openrouterKeyInput" placeholder="sk-or-v1-...">
+    <label for="openrouterKeyInput">Gemini API Key (Saved locally in browser)</label>
+    <input type="password" id="openrouterKeyInput" placeholder="AIzaSy... (server Script Properties me rakhein)">
 
     <div class="row" style="margin-top:10px;">
       <button type="button" class="btn" onclick="saveAiEngineConfig()">Save AI Config</button>
@@ -1179,8 +1179,8 @@ button:hover::after,.btn:hover::after,.card:hover::after,.hero-card:hover::after
         <button type="button" class="btn" onclick="closeAdminModal()">Close</button>
       </div>
       <div style="margin-top:12px;">
-        <label for="adminOpenRouterInput">🔑 Default / Global OpenRouter API Key</label>
-        <input type="password" id="adminOpenRouterInput" placeholder="sk-or-v1-...">
+        <label for="adminGeminiInput">🔑 Default / Global Gemini API Key (Optional)</label>
+        <input type="password" id="adminGeminiInput" placeholder="AIzaSy... (server Script Properties me rakhein)">
 
         <label for="adminWebhookInput" style="margin-top:8px;">🔗 Webhook URL (Apps Script / n8n / Make)</label>
         <input type="url" id="adminWebhookInput" placeholder="https://script.google.com/macros/s/AKfycbxSrzR03Bdu1ghqUkLWkMOvQc98SnFfoJA4SLOkqJ_0Fz0s0Aq4msLM0U28jhuKpNSy/exec">
@@ -1201,10 +1201,10 @@ try { for (const k of Object.keys(localStorage)) { const v = JSON.parse(localSto
 
 const FREE_TRY_LIMIT = 10;
 const STORAGE_KEY = 'postflow_hutu_global_state_v2';
-const DEFAULT_OPENROUTER_KEY = '';
+const DEFAULT_GEMINI_KEY = '';
 const DEFAULT_HOOK = 'https://script.google.com/macros/s/AKfycbxSrzR03Bdu1ghqUkLWkMOvQc98SnFfoJA4SLOkqJ_0Fz0s0Aq4msLM0U28jhuKpNSy/exec';
 
-function flowAiHasOpenRouterKey() {
+function flowAiHasGeminiKey() {
   try {
     const keys = ["flowai_openrouter_key", "openrouter_api_key", "flow_or_key"];
     return keys.some((k) => {
@@ -1460,7 +1460,7 @@ function buildSmartPackage(topic, lang, fmt) {
   };
 }
 
-function getEffectiveOpenRouterKey(overrideVal) {
+function getEffectiveGeminiKey(overrideVal) {
   return ''; // key sirf server par rehti hai
 }
 
@@ -1484,11 +1484,11 @@ function parseLabeledAiResponse(aiText, fallback, sourceLabel) {
   };
 }
 
-async function callWebhookOrOpenRouter(topic, lang, fmt) {
+async function callWebhookOrGemini(topic, lang, fmt) {
   const writeLang = lang || document.getElementById('langSelect')?.value || state.writeLang || 'Hindi';
   const fallback = buildSmartPackage(topic, writeLang, fmt);
   const hook = getEffectiveWebhookUrl();
-  const orKey = getEffectiveOpenRouterKey();
+  const orKey = getEffectiveGeminiKey();
 
   if (hook && /^https:\/\//i.test(hook)) {
     try {
@@ -1540,10 +1540,10 @@ async function callWebhookOrOpenRouter(topic, lang, fmt) {
       if (resp.ok) {
         const data = await resp.json();
         const aiText = data?.choices?.[0]?.message?.content?.trim();
-        const parsed = parseLabeledAiResponse(aiText, fallback, `OpenRouter Live AI (${writeLang})`);
+        const parsed = parseLabeledAiResponse(aiText, fallback, `Gemini Live AI (${writeLang})`);
         if (parsed) parsed.live = true;
         if (parsed) {
-          setLiveEngineBadge('online', '🟢 OpenRouter Online');
+          setLiveEngineBadge('online', '🟢 Gemini Online');
           return parsed;
         }
       }
@@ -1566,7 +1566,7 @@ function setLiveEngineBadge(mode, labelText) {
 
 async function testLiveConnection(showDetails = false) {
   const hook = getEffectiveWebhookUrl();
-  const key = getEffectiveOpenRouterKey();
+  const key = getEffectiveGeminiKey();
   const statusEl = document.getElementById('apiKeyStatus');
 
   if (hook && /^https:\/\//i.test(hook)) {
@@ -1594,13 +1594,13 @@ async function testLiveConnection(showDetails = false) {
         headers: { 'Authorization': `Bearer ${key}` }
       }, 8000);
       if (res.ok) {
-        setLiveEngineBadge('online', '🟢 OpenRouter Online');
-        if (showDetails && statusEl) statusEl.textContent = 'OpenRouter API Key Online ✔️';
+        setLiveEngineBadge('online', '🟢 Gemini Online');
+        if (showDetails && statusEl) statusEl.textContent = 'Gemini API Key Online ✔️';
         return 'openrouter-online';
       }
     } catch (e) {}
     setLiveEngineBadge('fallback', '🟡 Key Fallback');
-    if (showDetails && statusEl) statusEl.textContent = 'OpenRouter check failed — using fallback AI engine.';
+    if (showDetails && statusEl) statusEl.textContent = 'Gemini check failed — using fallback AI engine.';
     return 'openrouter-fallback';
   }
 
@@ -1611,7 +1611,7 @@ async function testLiveConnection(showDetails = false) {
   }
 
   setLiveEngineBadge('online', '🟢 Smart AI Online');
-  if (showDetails && statusEl) statusEl.textContent = 'Smart AI Online (Add Webhook URL or OpenRouter Key anytime).';
+  if (showDetails && statusEl) statusEl.textContent = 'Smart AI Online (Add Webhook URL or Gemini Key anytime).';
   return 'smart-online';
 }
 
@@ -1627,7 +1627,7 @@ function saveAiEngineConfig() {
   state.openrouterKey = k;
   saveState();
   document.getElementById('apiKeyStatus').textContent =
-    `Saved locally • Webhook: ${hook ? 'Active' : 'Not set'} • OpenRouter Key: ${k ? 'Saved' : 'Not set'}`;
+    `Saved locally • Webhook: ${hook ? 'Active' : 'Not set'} • Gemini Key: ${k ? 'Saved' : 'Not set'}`;
   testLiveConnection(false);
 }
 
@@ -1635,27 +1635,27 @@ function clearApiKey() {
   state.openrouterKey = '';
   document.getElementById('openrouterKeyInput').value = '';
   saveState();
-  document.getElementById('apiKeyStatus').textContent = 'OpenRouter key removed.';
+  document.getElementById('apiKeyStatus').textContent = 'Gemini key removed.';
   testLiveConnection(false);
 }
 
 function savePanelApiKey(planTier) {
   const idMap = planTier === '999' ? 'apiKey999Input' : 'apiKey499Input';
   const val = (document.getElementById(idMap)?.value || '').trim();
-  state.openrouterKey = val || DEFAULT_OPENROUTER_KEY;
+  state.geminiKey = val || DEFAULT_GEMINI_KEY;
   const mainInp = document.getElementById('openrouterKeyInput');
   if (mainInp) mainInp.value = state.openrouterKey;
-  const admInp = document.getElementById('adminOpenRouterInput');
+  const admInp = document.getElementById('adminGeminiInput');
   if (admInp) admInp.value = state.openrouterKey;
   saveState();
-  copyTextSafe(state.openrouterKey || 'default-openrouter', `₹${planTier} panel OpenRouter API key saved`);
+  copyTextSafe(state.openrouterKey || 'default-openrouter', `₹${planTier} panel Gemini API key saved`);
   testLiveConnection(false);
 }
 
 function saveAdminEngineSetup() {
-  const kVal = (document.getElementById('adminOpenRouterInput')?.value || '').trim();
+  const kVal = (document.getElementById('adminGeminiInput')?.value || '').trim();
   const wVal = (document.getElementById('adminWebhookInput')?.value || '').trim();
-  const fallbackKey = (typeof DEFAULT_OPENROUTER_KEY !== 'undefined' ? DEFAULT_OPENROUTER_KEY : '');
+  const fallbackKey = (typeof DEFAULT_GEMINI_KEY !== 'undefined' ? DEFAULT_GEMINI_KEY : '');
   const finalKey = kVal || fallbackKey || '';
   state.openrouterKey = finalKey;
   state.webhookUrl = wVal;
@@ -1671,8 +1671,8 @@ function saveAdminEngineSetup() {
   saveState();
   const msg = document.getElementById('adminSavedMsg');
   if (msg) msg.textContent = finalKey
-    ? 'Admin OpenRouter & Webhook configuration saved ✔️'
-    : 'Webhook saved; OpenRouter key is empty ⚠️';
+    ? 'Admin Gemini & Webhook configuration saved ✔️'
+    : 'Webhook saved; Gemini key is empty ⚠️';
   testLiveConnection(true);
 }
 
@@ -1682,7 +1682,7 @@ function syncFreePanelCounter() {
   if (badge) badge.textContent = `${used}/${FREE_TRY_LIMIT} Free Live AI Writing Used`;
   const h2 = document.querySelector('#panelFree h2');
   if (h2) h2.textContent = `🔓 Free Live Starter Panel (${used}/${FREE_TRY_LIMIT} Live Tries)`;
-  const admKey = document.getElementById('adminOpenRouterInput');
+  const admKey = document.getElementById('adminGeminiInput');
   if (admKey && !admKey.value && state.openrouterKey) admKey.value = state.openrouterKey;
   const admHook = document.getElementById('adminWebhookInput');
   if (admHook && !admHook.value && state.webhookUrl) admHook.value = state.webhookUrl;
@@ -2016,7 +2016,7 @@ async function generatePost() {
   state.writeLang = lang;
   state.lang = lang;
   window.__flowLiveOK = false;
-  const pkg = await callWebhookOrOpenRouter(topic, lang, fmt);
+  const pkg = await callWebhookOrGemini(topic, lang, fmt);
   window.__flowLiveOK = !!pkg.live;
   document.getElementById('secCaption').textContent = pkg.caption;
   document.getElementById('secCaption').setAttribute('data-generated', '1');
@@ -2087,7 +2087,7 @@ function checkDuplicate() {
 
 function checkAccountHealth() {
   const statusEl = document.getElementById('statusLine');
-  const engine = state.webhookUrl ? 'Webhook Ready' : (state.openrouterKey ? 'OpenRouter Ready' : 'Smart Engine Ready');
+  const engine = state.webhookUrl ? 'Webhook Ready' : (state.openrouterKey ? 'Gemini Ready' : 'Smart Engine Ready');
   statusEl.textContent = `Account Health: Plan ${state.plan.toUpperCase()} | Free ${state.freeCount}/${FREE_TRY_LIMIT} | Engine: ${engine} | Facebook Connected: ${state.socials.facebook ? 'Yes' : 'No'}.`;
 }
 
@@ -2343,7 +2343,7 @@ async function verifyAdmin() {
     document.getElementById('adminDashboardBox').classList.remove('hidden');
     document.getElementById('adminOfferInput').value = state.offerText;
     say('adminKeyHistory', 'Is session ki keys yahan dikhengi.');
-  } catch (e) { say('adminAuthMsg', (flowAiHasOpenRouterKey() ? "OpenRouter direct ready (webhook blank)" : "Server se connect nahi hua.")); }
+  } catch (e) { say('adminAuthMsg', (flowAiHasGeminiKey() ? "Gemini direct ready (webhook blank)" : "Server se connect nahi hua.")); }
 }
 async function createSingleUseKey() {
   const utr = document.getElementById('adminUtrInput').value.trim();
@@ -3767,7 +3767,7 @@ try {
             const pack = buildAlgoPack(tVal, lVal, fVal);
             setTimeout(function () {
               fillOutputsIfEmptyOrDraft(pack);
-              setStatusDiag("Smart Engine (" + lVal + ") • Check Webhook/OpenRouter: " + detail);
+              setStatusDiag("Smart Engine (" + lVal + ") • Check Webhook/Gemini: " + detail);
             }, 180);
           }
           return res;
@@ -4762,8 +4762,8 @@ try {
     <h2>🔌 API Key &amp; Webhook Setup Guide</h2>
     <div class="output-box">1. Apps Script me doPost(e) deploy karke /exec URL copy karein (Access: Anyone).
 2. Admin Panel me Default Webhook save rakhein (fallback ke liye).
-3. ₹499 users apna Webhook / OpenRouter key daal sakte hain; blank chhodne par Admin Default chalega.
-4. Agar 402 credits aaye to OpenRouter billing/credits check karein.</div>
+3. ₹499 users apna Webhook / Gemini key daal sakte hain; blank chhodne par Admin Default chalega.
+4. Agar 402 credits aaye to Gemini billing/credits check karein.</div>
     <div class="row" style="margin-top:12px;">
       <button type="button" class="btn btn-sm" onclick="closeSetupGuideModal()">Close</button>
     </div>
@@ -4802,8 +4802,8 @@ try {
         <div class="section-title">🔌 ₹499 Webhook &amp; API Key Setup (Optional — Default Admin Active)</div>
         <label for="pro499WebhookInput">Custom Webhook URL (/exec)</label>
         <input type="url" id="pro499WebhookInput" placeholder="Blank = Admin Default Webhook">
-        <label for="pro499OrKeyInput">OpenRouter API Key (Optional)</label>
-        <input type="password" id="pro499OrKeyInput" placeholder="sk-or-v1-... (Blank = Admin Default)">
+        <label for="pro499OrKeyInput">Gemini API Key (Optional)</label>
+        <input type="password" id="pro499OrKeyInput" placeholder="AIzaSy... (server Script Properties me rakhein) (Blank = Admin Default)">
         <div class="row" style="margin-top:8px;">
           <button type="button" class="btn btn-sm" id="save499CfgBtn">Save ₹499 Setup</button>
           <button type="button" class="btn btn-sm" onclick="openSetupGuideModal()">Setup Guide</button>
@@ -5176,8 +5176,8 @@ header .live-net-badge.fallback{background:#dc2626}
   const getHook = () => { try { const u = localStorage.getItem(HOOK_KEY) || ""; return validHook(u) ? u : ""; } catch (_) { return ""; } };
   let useHook = "";
   getEffectiveWebhookUrl = function () { return useHook || DEFAULT_HOOK; };
-  const rawCall = callWebhookOrOpenRouter;
-  callWebhookOrOpenRouter = async function (topic, lang, fmt) {
+  const rawCall = callWebhookOrGemini;
+  callWebhookOrGemini = async function (topic, lang, fmt) {
     const own = getHook();
     if (own) {
       useHook = own;
@@ -5197,9 +5197,9 @@ header .live-net-badge.fallback{background:#dc2626}
     const ov = mkEl("div", "flow-guide"), box = mkEl("div"), ol = mkEl("ol");
     box.appendChild(mkEl("h3", "", "Apna AI kaise connect karein"));
     [
-      "OpenRouter par account banao: openrouter.ai. Settings > Keys me nayi key banao (credit limit lagao) aur Credits me thoda credit jodo.",
+      "Gemini par account banao: openrouter.ai. Settings > Keys me nayi key banao (credit limit lagao) aur Credits me thoda credit jodo.",
       "script.google.com par New project kholo. Support se mili Code-own.js file ka poora code paste karo.",
-      "Project Settings > Script Properties me naam OPENROUTER_API_KEY aur value me apni key daalo. Key kabhi is app me mat daalo.",
+      "Project Settings > Script Properties me naam GEMINI_API_KEY aur value me apni key daalo. Key kabhi is app me mat daalo.",
       "Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone. Deploy dabao aur permission Allow karo.",
       "/exec par khatam hone wala link copy karo, yahan paste karo, Save aur Test dabao. ✅ aaye to connected.",
       "Apna AI na chale to admin ka default AI apne aap chalega, aapko kuch nahi karna. Admin ke roz ki limit lagi hai."
@@ -5237,7 +5237,7 @@ header .live-net-badge.fallback{background:#dc2626}
         try {
           const res = await timedFetch(u, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "ping" }) }, 20000);
           const d = await res.json();
-          say2(d.ok && d.keySet ? "✅ Connected. AI key mil gayi." : d.ok ? "⚠️ Server chal raha hai par OPENROUTER_API_KEY nahi hai." : "❌ " + (d.error || "Jawab sahi nahi aaya."));
+          say2(d.ok && d.keySet ? "✅ Connected. AI key mil gayi." : d.ok ? "⚠️ Server chal raha hai par GEMINI_API_KEY nahi hai." : "❌ " + (d.error || "Jawab sahi nahi aaya."));
         } catch (_) { say2("❌ Connect nahi hua. Link aur access (Anyone) check karo."); }
       });
       btn("Delete", () => { try { localStorage.removeItem(HOOK_KEY); } catch (_) {} inp.value = ""; say2("Hata diya. Ab admin ka default AI chalega."); });
@@ -5732,7 +5732,7 @@ header .live-net-badge.fallback{background:#dc2626}
       const orKey = maskKey(st.openrouterKey || localStorage.getItem("flow_or_key") || "");
       const hook = st.webhookUrl ? "custom-set" : "default-hook";
       const out = document.getElementById("flowKeysStatusV6");
-      if (out) out.textContent = `OpenRouter: ${orKey} | Webhook: ${hook}`;
+      if (out) out.textContent = `Gemini: ${orKey} | Webhook: ${hook}`;
     });
 
     document.getElementById("btnClearLocalKeysV6").addEventListener("click", () => {
