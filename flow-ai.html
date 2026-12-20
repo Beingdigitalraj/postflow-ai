@@ -7690,6 +7690,20 @@ html body header .header-actions .flow-led-dot{display:none!important}
   window.FlowAiQueue = { removeAt, editAt };
 })();
 /* FLOW_AI_QUEUE_END */
+
+async function callBackend(url, payload) {
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload || {})
+  });
+  const txt = await res.text();
+  if (res.ok && txt.trim().startsWith('{')) return JSON.parse(txt);
+
+  const params = new URLSearchParams({ action: (payload && payload.action) || 'admin' });
+  const gRes = await fetch(`${url}?${params.toString()}`);
+  return gRes.json();
+}
 </script>
 </body>
 </html>
