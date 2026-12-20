@@ -1420,7 +1420,7 @@ async function callWebhookOrOpenRouter(topic, lang, fmt) {
     } catch (e) {
       lastAiError = e.name === 'AbortError' ? 'Server ne 150 second me jawab nahi diya' : e.message === 'Failed to fetch' ? 'Server se connect nahi hua (internet ya deployment access)' : e.message;
     }
-    setLiveEngineBadge('fallback', '🟡 Offline writer');
+    if (!orKey) setLiveEngineBadge('fallback', '🟡 Offline writer');
   }
 
   if (orKey) {
