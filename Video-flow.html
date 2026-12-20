@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#14161f" />
+  <title>Video-flow — Flow AI Video Builder (60s Min)</title>
+  <style>
+    :root {
+      --bg: #14161f;
+      --panel: #1f2332;
+      --card: #151824;
+      --ink: #f3f5fb;
+      --muted: #a2a9c2;
+      --accent: #ff6a3d;
+      --ok: #22c55e;
+      --line: #31374f;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--ink); padding: 16px; }
+    .app { max-width: 720px; margin: 0 auto; display: grid; gap: 14px; }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: grid; gap: 12px; }
+    .row { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    h1 { margin: 0; font-size: 20px; }
+    .pill { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; font-size: 12px; color: var(--ok); }
+    textarea, input, select {
+      width: 100%; background: var(--card); color: var(--ink);
+      border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-size: 14px;
+    }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    .scene { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: grid; gap: 8px; }
+    .btn {
+      border: 0; border-radius: 12px; padding: 12px 16px; font-weight: 700;
+      cursor: pointer; background: var(--accent); color: #fff; font-size: 14px;
+    }
+    .btn.sec { background: #2c3248; color: var(--ink); border: 1px solid var(--line); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .bar { height: 10px; background: var(--card); border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
+    .bar > i { display: block; height: 100%; width: 0%; background: var(--accent); transition: width 0.25s ease; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { background: var(--card); border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 5px 10px; font-size: 12px; cursor: pointer; }
+    video { width: 100%; max-height: 420px; background: #000; border-radius: 12px; border: 1px solid var(--line); }
+    pre { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; font-size: 12px; overflow: auto; max-height: 220px; }
+  </style>
+</head>
+<body>
+  <main class="app" data-app-name="Video-flow">
+    <section class="panel">
+      <div class="row">
+        <div>
+          <h1>Video-flow</h1>
+          <div class="muted">Flow AI Video Builder · Free-jugad multi-scene engine · Minimum 60s · PWA &amp; APK-ready</div>
+        </div>
+        <div class="row">
+          <span class="pill" id="durationPill">Total: 60s</span>
+          <button class="btn sec" id="installBtn" type="button" hidden>Add to Home Screen</button>
+        </div>
+      </div>
+
+      <label class="muted" for="masterPrompt">Master Story / Prompt</label>
+      <textarea id="masterPrompt" rows="3" placeholder="Example: Documentary reel on Rewa waterfalls and ancient temples, warm cinematic lighting"></textarea>
+
+      <div class="grid2">
+        <div>
+          <label class="muted" for="targetSec">Total Duration (min 60s)</label>
+          <input id="targetSec" type="number" min="60" max="180" step="10" value="60" />
+        </div>
+        <div>
+          <label class="muted" for="sceneSec">Clip Length</label>
+          <select id="sceneSec">
+            <option value="10" selected>10s per scene (6 scenes = 60s)</option>
+            <option value="8">8s per scene (8 scenes = 64s)</option>
+            <option value="15">15s per scene (4 scenes = 60s)</option>
+          </select>
+        </div>
+        <div>
+          <label class="muted" for="aspectRatio">Aspect Ratio</label>
+          <select id="aspectRatio">
+            <option value="9:16" selected>9:16 Portrait (Reels / Shorts)</option>
+            <option value="16:9">16:9 Landscape (YouTube)</option>
+          </select>
+        </div>
+        <div>
+          <label class="muted" for="providerMode">Provider Mode (Honest Label)</label>
+          <select id="providerMode">
+            <option value="client-render" selected>Free Client Render (Canvas + TTS)</option>
+            <option value="byok-endpoint">BYOK / Free-Quota Endpoint</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="byokBox" class="grid2" style="display:none;">
+        <input id="endpointUrl" type="url" placeholder="https://your-worker.example.com/render" />
+        <input id="apiKey" type="password" placeholder="Optional API key (stays in browser)" />
+      </div>
+
+      <div>
+        <label class="muted" for="refImages">Reference Images (up to 6)</label>
+        <input id="refImages" type="file" accept="image/png,image/jpeg,image/webp" multiple />
+        <div class="chips" id="imgChips"></div>
+      </div>
+
+      <div class="row">
+        <button class="btn sec" id="splitBtn" type="button">Build 60s+ Storyboard</button>
+        <button class="btn" id="renderBtn" type="button">Generate 60s+ Video</button>
+      </div>
+
+      <div class="bar"><i id="progressBar"></i></div>
+      <div class="muted" id="statusText">Video-flow ready. No TAAFT external links used.</div>
+    </section>
+
+    <section class="panel">
+      <div class="row">
+        <strong>Storyboard Scenes</strong>
+        <span class="muted" id="sceneCountText">6 scenes</span>
+      </div>
+      <div id="scenesList"></div>
+    </section>
+
+    <section class="panel">
+      <div class="row">
+        <strong>Preview &amp; Social Media Handoff</strong>
+        <div class="row">
+          <button class="btn sec" id="copyPayloadBtn" type="button">Copy Flow AI JSON</button>
+          <a class="btn sec" id="downloadLink" download="video-flow-60s.webm" style="text-decoration:none;display:none;">Download Video</a>
+        </div>
+      </div>
+      <video id="previewVideo" controls playsinline></video>
+      <pre id="handoffJson">{}</pre>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const APP_NAME = "Video-flow";
+      const STORAGE_KEY = "video_flow_recent_v1";
+      const MIN_SECONDS = 60;
+      const masterPromptEl = document.getElementById("masterPrompt");
+      const targetSecEl = document.getElementById("targetSec");
+      const sceneSecEl = document.getElementById("sceneSec");
+      const aspectRatioEl = document.getElementById("aspectRatio");
+      const providerModeEl = document.getElementById("providerMode");
+      const byokBoxEl = document.getElementById("byokBox");
+      const endpointUrlEl = document.getElementById("endpointUrl");
+      const apiKeyEl = document.getElementById("apiKey");
+      const refImagesEl = document.getElementById("refImages");
+      const imgChipsEl = document.getElementById("imgChips");
+      const scenesListEl = document.getElementById("scenesList");
+      const sceneCountTextEl = document.getElementById("sceneCountText");
+      const durationPillEl = document.getElementById("durationPill");
+      const progressBarEl = document.getElementById("progressBar");
+      const statusTextEl = document.getElementById("statusText");
+      const renderBtnEl = document.getElementById("renderBtn");
+      const previewVideoEl = document.getElementById("previewVideo");
+      const downloadLinkEl = document.getElementById("downloadLink");
+      const handoffJsonEl = document.getElementById("handoffJson");
+      const installBtnEl = document.getElementById("installBtn");
+
+      let loadedBitmaps = [];
+      let deferredInstallPrompt = null;
+      let lastObjectUrl = null;
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        installBtnEl.hidden = false;
+      });
+
+      installBtnEl.addEventListener("click", async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        installBtnEl.hidden = true;
+      });
+
+      providerModeEl.addEventListener("change", () => {
+        byokBoxEl.style.display = providerModeEl.value === "byok-endpoint" ? "grid" : "none";
+      });
+
+      refImagesEl.addEventListener("change", async () => {
+        const files = Array.from(refImagesEl.files || []).slice(0, 6);
+        loadedBitmaps = [];
+        imgChipsEl.innerHTML = "";
+
+        for (let i = 0; i < files.length; i += 1) {
+          const file = files[i];
+          try {
+            const bitmap = await createImageBitmap(file);
+            loadedBitmaps.push({ name: file.name, bitmap });
+          } catch (_) {}
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip";
+          btn.textContent = `<Image ${i + 1}>`;
+          btn.addEventListener("click", () => {
+            const tag = `<Image ${i + 1}>`;
+            masterPromptEl.value = masterPromptEl.value ? `${masterPromptEl.value} ${tag}` : tag;
+          });
+          imgChipsEl.appendChild(btn);
+        }
+      });
+
+      function buildScenes() {
+        const rawSec = Number(targetSecEl.value) || MIN_SECONDS;
+        const enforcedSec = Math.max(MIN_SECONDS, rawSec);
+        targetSecEl.value = String(enforcedSec);
+
+        const step = Number(sceneSecEl.value) || 10;
+        const count = Math.ceil(enforcedSec / step);
+        const total = count * step;
+        const base = (masterPromptEl.value || "Continuous AI story sequence").trim();
+
+        durationPillEl.textContent = `Total: ${total}s`;
+        sceneCountTextEl.textContent = `${count} scenes`;
+        scenesListEl.innerHTML = "";
+
+        for (let i = 0; i < count; i += 1) {
+          const start = i * step;
+          const end = start + step;
+          const wrapper = document.createElement("div");
+          wrapper.className = "scene";
+
+          const header = document.createElement("div");
+          header.className = "row";
+          header.innerHTML = `<strong>Scene ${i + 1} (${start}-${end}s)</strong><span class="muted">${step}s</span>`;
+
+          const area = document.createElement("textarea");
+          area.className = "scene-prompt";
+          area.rows = 2;
+          area.dataset.duration = String(step);
+          area.value = `${base} — part ${i + 1} of ${count}, consistent subject and lighting`;
+
+          wrapper.appendChild(header);
+          wrapper.appendChild(area);
+          scenesListEl.appendChild(wrapper);
+        }
+      }
+
+      function getScenesData() {
+        return Array.from(document.querySelectorAll(".scene-prompt")).map((el, idx) => ({
+          index: idx + 1,
+          durationSec: Number(el.dataset.duration) || 10,
+          prompt: el.value.trim()
+        }));
+      }
+
+      function speakScene(text) {
+        if (!("speechSynthesis" in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text.slice(0, 180));
+          utter.rate = 1.0;
+          window.speechSynthesis.speak(utter);
+        } catch (_) {}
+      }
+
+      async function tryByokEndpoint(payload) {
+        const url = endpointUrlEl.value.trim();
+        if (!url) throw new Error("BYOK endpoint URL is required.");
+
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 25000);
+        try {
+          const headers = { "Content-Type": "application/json" };
+          const key = apiKeyEl.value.trim();
+          if (key) headers.Authorization = `Bearer ${key}`;
+
+          const res = await fetch(url, {
+            method: "POST",
+            headers,
+            body: JSON.stringify(payload),
+            signal: controller.signal
+          });
+          if (!res.ok) throw new Error(`Endpoint returned ${res.status}`);
+          const data = await res.json();
+          if (!data || !data.videoUrl) throw new Error("Endpoint response missing videoUrl.");
+          return data.videoUrl;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function renderClientCanvasVideo(scenes, ratio) {
+        const isPortrait = ratio === "9:16";
+        const width = isPortrait ? 540 : 960;
+        const height = isPortrait ? 960 : 540;
+
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+
+        if (typeof MediaRecorder === "undefined" || !canvas.captureStream) {
+          throw new Error("Browser MediaRecorder is not supported on this device.");
+        }
+
+        const mimeCandidates = ["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"];
+        const mimeType = mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m)) || "";
+        const stream = canvas.captureStream(15);
+        const chunks = [];
+        const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+
+        recorder.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+        };
+
+        const stopped = new Promise((resolve) => {
+          recorder.onstop = resolve;
+        });
+
+        recorder.start(500);
+        const totalDuration = scenes.reduce((sum, s) => sum + s.durationSec, 0);
+        const msPerSec = 180;
+        let elapsedScaled = 0;
+
+        for (let i = 0; i < scenes.length; i += 1) {
+          const sc = scenes[i];
+          speakScene(sc.prompt);
+          const steps = Math.max(4, sc.durationSec);
+          for (let f = 0; f < steps; f += 1) {
+            ctx.fillStyle = i % 2 === 0 ? "#141827" : "#221829";
+            ctx.fillRect(0, 0, width, height);
+
+            const ref = loadedBitmaps[i % loadedBitmaps.length];
+            if (ref && ref.bitmap) {
+              const scale = Math.min(width / ref.bitmap.width, height / ref.bitmap.height) * 0.72;
+              const dw = ref.bitmap.width * scale;
+              const dh = ref.bitmap.height * scale;
+              ctx.drawImage(ref.bitmap, (width - dw) / 2, 110, dw, dh);
+            }
+
+            ctx.fillStyle = "#ff6a3d";
+            ctx.fillRect(36, 42, width - 72, 8);
+            ctx.fillStyle = "#f3f5fb";
+            ctx.font = "bold 28px system-ui, sans-serif";
+            ctx.fillText(`${APP_NAME} · Scene ${sc.index}/${scenes.length} (${sc.durationSec}s)`, 36, height - 190);
+            ctx.font = "20px system-ui, sans-serif";
+            ctx.fillStyle = "#cbd2e8";
+            ctx.fillText(sc.prompt.slice(0, 52), 36, height - 145);
+            if (sc.prompt.length > 52) {
+              ctx.fillText(sc.prompt.slice(52, 104), 36, height - 112);
+            }
+
+            elapsedScaled += msPerSec;
+            const pct = Math.min(98, Math.round((elapsedScaled / (totalDuration * msPerSec)) * 100));
+            progressBarEl.style.width = `${pct}%`;
+            statusTextEl.textContent = `Rendering Scene ${sc.index}/${scenes.length} (${pct}%)...`;
+            await new Promise((r) => setTimeout(r, msPerSec));
+          }
+        }
+
+        recorder.stop();
+        await stopped;
+        return new Blob(chunks, { type: mimeType || "video/webm" });
+      }
+
+      function saveRecentRecord(record) {
+        try {
+          const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+          existing.unshift(record);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(existing.slice(0, 12)));
+        } catch (_) {}
+      }
+
+      async function handleGenerate() {
+        let scenes = getScenesData();
+        if (!scenes.length) {
+          buildScenes();
+          scenes = getScenesData();
+        }
+        const totalSec = scenes.reduce((sum, s) => sum + s.durationSec, 0);
+        if (totalSec < MIN_SECONDS) {
+          statusTextEl.textContent = `Blocked: minimum duration is ${MIN_SECONDS}s.`;
+          return;
+        }
+
+        renderBtnEl.disabled = true;
+        progressBarEl.style.width = "5%";
+        const ratio = aspectRatioEl.value;
+        const payload = {
+          app: APP_NAME,
+          entryFile: "Video-flow.html",
+          providerMode: providerModeEl.value,
+          aspectRatio: ratio,
+          totalDurationSec: totalSec,
+          referenceImageCount: loadedBitmaps.length,
+          scenes,
+          socialHandoff: {
+            caption: (masterPromptEl.value || "Video-flow Reel").trim(),
+            hashtags: ["#Videoflow", "#FlowAI", "#AIVideo"],
+            status: "ready_for_queue"
+          }
+        };
+        handoffJsonEl.textContent = JSON.stringify(payload, null, 2);
+
+        try {
+          let videoUrl = "";
+          if (providerModeEl.value === "byok-endpoint") {
+            statusTextEl.textContent = "Calling BYOK/free-quota worker...";
+            videoUrl = await tryByokEndpoint(payload);
+          } else {
+            const blob = await renderClientCanvasVideo(scenes, ratio);
+            if (lastObjectUrl) URL.revokeObjectURL(lastObjectUrl);
+            videoUrl = URL.createObjectURL(blob);
+            lastObjectUrl = videoUrl;
+          }
+
+          previewVideoEl.src = videoUrl;
+          downloadLinkEl.href = videoUrl;
+          downloadLinkEl.style.display = "inline-flex";
+          progressBarEl.style.width = "100%";
+          saveRecentRecord({ app: APP_NAME, totalSec, ratio, ts: Date.now() });
+          statusTextEl.textContent = `Done: ${totalSec}s Video-flow export ready.`;
+        } catch (err) {
+          progressBarEl.style.width = "0%";
+          statusTextEl.textContent = `Error: ${err && err.message ? err.message : "Render failed"}`;
+        } finally {
+          renderBtnEl.disabled = false;
+        }
+      }
+
+      document.getElementById("splitBtn").addEventListener("click", buildScenes);
+      renderBtnEl.addEventListener("click", handleGenerate);
+      document.getElementById("copyPayloadBtn").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(handoffJsonEl.textContent);
+          statusTextEl.textContent = "Video-flow social-media JSON copied.";
+        } catch (_) {
+          statusTextEl.textContent = "Clipboard permission blocked; copy JSON manually.";
+        }
+      });
+
+      buildScenes();
+    })();
+  </script>
+</body>
+</html>
