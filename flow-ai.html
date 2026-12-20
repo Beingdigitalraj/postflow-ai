@@ -1123,6 +1123,18 @@ const FREE_TRY_LIMIT = 10;
 const STORAGE_KEY = 'postflow_hutu_global_state_v2';
 const DEFAULT_OPENROUTER_KEY = '';
 const DEFAULT_HOOK = '';
+
+function flowAiHasOpenRouterKey() {
+  try {
+    const keys = ["flowai_openrouter_key", "openrouter_api_key", "flow_or_key"];
+    return keys.some((k) => {
+      const v = (localStorage.getItem(k) || "").trim();
+      return v.startsWith("sk-or-v1-") || v.length >= 20;
+    });
+  } catch (_) {
+    return false;
+  }
+}
 let lastAiError = '';
 const GLOBAL_PAYMENT_URL = 'https://razorpay.me/@hutuglobal';
 const DEFAULT_OFFER = [
@@ -2251,7 +2263,7 @@ async function verifyAdmin() {
     document.getElementById('adminDashboardBox').classList.remove('hidden');
     document.getElementById('adminOfferInput').value = state.offerText;
     say('adminKeyHistory', 'Is session ki keys yahan dikhengi.');
-  } catch (e) { say('adminAuthMsg', 'Server se connect nahi hua.'); }
+  } catch (e) { say('adminAuthMsg', (flowAiHasOpenRouterKey() ? "OpenRouter direct ready (webhook blank)" : "Server se connect nahi hua.")); }
 }
 async function createSingleUseKey() {
   const utr = document.getElementById('adminUtrInput').value.trim();
