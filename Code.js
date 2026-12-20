@@ -13,6 +13,15 @@ function doPost(e) {
     const data = JSON.parse(raw);
     const action = String(data.action || '').trim().toLowerCase();
 
+    if (action === 'admin') {
+      const expected = PropertiesService.getScriptProperties().getProperty('ADMIN_PASS') || '';
+      const pass = String(data.pass || '');
+      if (!expected || pass !== expected) {
+        return json({ ok: false, error: 'Invalid admin password' });
+      }
+      return json({ ok: true, role: 'admin' });
+    }
+
     if (action === 'ping' || action === 'health') {
       return json({
         ok: true,
