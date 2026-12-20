@@ -2248,8 +2248,26 @@ function deviceId() {
   return state.deviceId;
 }
 async function server(body) {
-  const activeHook = (localStorage.getItem('flowai_webhook_url') || localStorage.getItem('webhook_url') || document.getElementById('adminWebhookInput')?.value || document.getElementById('webhookUrlInput')?.value || DEFAULT_HOOK).trim(); if (!activeHook) throw new Error('No webhook configured'); const res = await fetch(activeHook, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
-  return res.json();
+  const activeHook = (
+    localStorage.getItem('flowai_webhook_url') ||
+    localStorage.getItem('webhook_url') ||
+    document.getElementById('adminWebhookInput')?.value ||
+    document.getElementById('webhookUrlInput')?.value ||
+    DEFAULT_HOOK
+  ).trim();
+  if (!activeHook) throw new Error('No webhook configured');
+  const res = await fetch(activeHook, {
+    method: 'POST',
+    redirect: 'follow',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(body)
+  });
+  const raw = await res.text();
+  try {
+    return JSON.parse(raw);
+  } catch (_) {
+    throw new Error(`Invalid JSON response (HTTP ${res.status})`);
+  }
 }
 const say = (id, text) => { document.getElementById(id).textContent = text; };
 
