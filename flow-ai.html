@@ -1122,7 +1122,7 @@ try { for (const k of Object.keys(localStorage)) { const v = JSON.parse(localSto
 const FREE_TRY_LIMIT = 10;
 const STORAGE_KEY = 'postflow_hutu_global_state_v2';
 const DEFAULT_OPENROUTER_KEY = '';
-const DEFAULT_HOOK = 'https://script.google.com/macros/s/AKfycbwDgcZ1nPZfw-5Gclyv8g7BO1NDUiHB2v1k-mW5cS_RHbOuBUhgnM2RTI7QWLcD36to/exec';
+const DEFAULT_HOOK = '';
 let lastAiError = '';
 const GLOBAL_PAYMENT_URL = 'https://razorpay.me/@hutuglobal';
 const DEFAULT_OFFER = [
@@ -1373,7 +1373,7 @@ function getEffectiveOpenRouterKey(overrideVal) {
 }
 
 function getEffectiveWebhookUrl() {
-  return DEFAULT_HOOK; // sirf apna server
+  return (localStorage.getItem('flowai_webhook_url') || localStorage.getItem('webhook_url') || document.getElementById('adminWebhookInput')?.value || document.getElementById('webhookUrlInput')?.value || DEFAULT_HOOK).trim();
 }
 
 function parseLabeledAiResponse(aiText, fallback, sourceLabel) {
@@ -2236,7 +2236,7 @@ function deviceId() {
   return state.deviceId;
 }
 async function server(body) {
-  const res = await fetch(DEFAULT_HOOK, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+  const activeHook = (localStorage.getItem('flowai_webhook_url') || localStorage.getItem('webhook_url') || document.getElementById('adminWebhookInput')?.value || document.getElementById('webhookUrlInput')?.value || DEFAULT_HOOK).trim(); if (!activeHook) throw new Error('No webhook configured'); const res = await fetch(activeHook, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
   return res.json();
 }
 const say = (id, text) => { document.getElementById(id).textContent = text; };
