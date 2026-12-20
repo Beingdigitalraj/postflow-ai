@@ -348,6 +348,86 @@ body.p999 #tabBar{grid-template-columns:repeat(4,1fr)}
 .btn::after,button.pill::after{content:"";flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 2px rgba(34,197,94,.45)}
 .card:has(#webhookUrlInput){display:none!important}
 #apiKey499Input,#apiKey999Input,label[for=apiKey499Input],label[for=apiKey999Input]{display:none!important}
+
+/* === POSTFLOW V42 + CYAN/PURPLE SHINE THEME (NO COPYRIGHT) === */
+:root{
+  --bg-pitch:#050608;
+  --card-dark:#121419;
+  --card-border:rgba(255,255,255,.08);
+  --cyan-grad:linear-gradient(135deg,#00c6ff 0%,#0072ff 100%);
+  --violet-grad:linear-gradient(115deg,#6f42ff 0%,#4f6ef7 52%,#00b4ff 100%);
+  --shine-grad:linear-gradient(120deg,transparent 20%,rgba(255,255,255,.32) 50%,transparent 80%);
+}
+body{
+  background:
+    radial-gradient(900px 420px at 50% -6%,rgba(0,180,255,.22),transparent 62%),
+    radial-gradient(520px 320px at 90% 18%,rgba(111,66,255,.16),transparent 65%),
+    var(--bg-pitch) !important;
+  color:#f4f7fb !important;
+}
+header,.topbar,.app-header,.header-pills{
+  background:rgba(9,11,16,.88) !important;
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--card-border) !important;
+}
+header select,.lang-pill,select#appLangSwitch,select#langSelect{
+  border-radius:999px !important;
+  min-width:78px !important;
+  white-space:nowrap !important;
+}
+.card,.panel,.box,.tool-card,.stat-card,.summary-card,#panelFree,#panel499,#panel999{
+  position:relative;
+  overflow:hidden;
+  background:var(--card-dark) !important;
+  border:1px solid var(--card-border) !important;
+  border-radius:20px !important;
+}
+.hero-card,.status-banner,.cyan-hero,#statusCard{
+  background:var(--cyan-grad) !important;
+  color:#ffffff !important;
+  border:1px solid rgba(255,255,255,.22) !important;
+  box-shadow:0 14px 36px rgba(0,132,255,.28) !important;
+}
+.banner-cta,.purple-banner,.feature-banner,.promo-banner{
+  background:var(--violet-grad) !important;
+  color:#ffffff !important;
+  border:1px solid rgba(255,255,255,.18) !important;
+  box-shadow:0 12px 30px rgba(79,110,247,.25) !important;
+}
+button,.btn,.cta-btn,.primary-btn,.pill-btn{
+  position:relative;
+  overflow:hidden;
+  transition:transform .18s ease,box-shadow .22s ease;
+}
+button::after,.btn::after,.card::after,.hero-card::after,.banner-cta::after{
+  content:"";
+  position:absolute;
+  top:-40%;
+  left:-130%;
+  width:70%;
+  height:180%;
+  background:var(--shine-grad);
+  transform:skewX(-22deg);
+  pointer-events:none;
+  transition:left .65s ease;
+}
+button:hover::after,.btn:hover::after,.card:hover::after,.hero-card:hover::after,.banner-cta:hover::after{
+  left:160%;
+}
+@keyframes pfIdleShine{
+  0%{left:-130%}
+  45%{left:160%}
+  100%{left:160%}
+}
+.hero-card::after,.banner-cta::after{
+  animation:pfIdleShine 4.2s ease-in-out infinite;
+}
+#tabBar,.bottom-nav,.tab-bar{
+  background:rgba(10,12,17,.94) !important;
+  backdrop-filter:blur(16px);
+  border-top:1px solid var(--card-border) !important;
+}
+
 </style>
 </head>
 <body>
@@ -374,7 +454,7 @@ body.p999 #tabBar{grid-template-columns:repeat(4,1fr)}
       <h1 class="brand-title">PostFlow Studio Pro</h1>
       <div class="brand-sub">
         <span>Hutu Global • <span id="currentPlanLabel">FREE (0/10)</span></span>
-        <span class="nocopy-tag">No Copyright ©️</span>
+        <span class="nocopy-tag">No Copyright ️</span>
         <span id="liveEngineBadge" class="live-net-badge" title="Live AI & Webhook Connection Status">⏳ Checking AI...</span>
       </div>
     </div>
@@ -973,7 +1053,7 @@ body.p999 #tabBar{grid-template-columns:repeat(4,1fr)}
       Avoid posting identical or near-identical captions/hashtags repeatedly, avoid spammy or misleading claims, respect daily posting limits, and follow each platform's community rules to protect your account from restrictions. | एक ही पोस्ट बार-बार न दोहराएँ और प्लेटफ़ॉर्म नियमों का पालन करें।
     </p>
     <p class="muted" style="margin-top:6px;">
-      Support &amp; Admin Contact: <strong>hutuglobal@gmail.com</strong> • <strong>No Copyright ©️</strong>
+      Support &amp; Admin Contact: <strong>hutuglobal@gmail.com</strong> • <strong>No Copyright ️</strong>
     </p>
   </div>
 </div>
@@ -1122,7 +1202,7 @@ try { for (const k of Object.keys(localStorage)) { const v = JSON.parse(localSto
 const FREE_TRY_LIMIT = 10;
 const STORAGE_KEY = 'postflow_hutu_global_state_v2';
 const DEFAULT_OPENROUTER_KEY = '';
-const DEFAULT_HOOK = 'https://script.google.com/macros/s/AKfycbwe8hAos_DM75ZUTaKRRTPFUgcKIh8xxtLZo3JdcYIILFl-YuUY3oJCj42pkLW4JbrD/exec';
+const DEFAULT_HOOK = '';
 
 function flowAiHasOpenRouterKey() {
   try {
@@ -2248,26 +2328,8 @@ function deviceId() {
   return state.deviceId;
 }
 async function server(body) {
-  const activeHook = (
-    localStorage.getItem('flowai_webhook_url') ||
-    localStorage.getItem('webhook_url') ||
-    document.getElementById('adminWebhookInput')?.value ||
-    document.getElementById('webhookUrlInput')?.value ||
-    DEFAULT_HOOK
-  ).trim();
-  if (!activeHook) throw new Error('No webhook configured');
-  const res = await fetch(activeHook, {
-    method: 'POST',
-    redirect: 'follow',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify(body)
-  });
-  const raw = await res.text();
-  try {
-    return JSON.parse(raw);
-  } catch (_) {
-    throw new Error(`Invalid JSON response (HTTP ${res.status})`);
-  }
+  const activeHook = (localStorage.getItem('flowai_webhook_url') || localStorage.getItem('webhook_url') || document.getElementById('adminWebhookInput')?.value || document.getElementById('webhookUrlInput')?.value || DEFAULT_HOOK).trim(); if (!activeHook) throw new Error('No webhook configured'); const res = await fetch(activeHook, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+  return res.json();
 }
 const say = (id, text) => { document.getElementById(id).textContent = text; };
 
