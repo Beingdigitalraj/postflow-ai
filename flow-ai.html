@@ -1588,12 +1588,12 @@ async function testLiveConnection(showDetails = false) {
       if (res.ok) {
         setLiveEngineBadge('online', '🟢 Gemini Online');
         if (showDetails && statusEl) statusEl.textContent = 'Gemini API Key Online ✔️';
-        return 'openrouter-online';
+        return 'gemini-online';
       }
     } catch (e) {}
     setLiveEngineBadge('fallback', '🟡 Key Fallback');
     if (showDetails && statusEl) statusEl.textContent = 'Gemini check failed — using fallback AI engine.';
-    return 'openrouter-fallback';
+    return 'gemini-fallback';
   }
 
   if (navigator.onLine === false) {
@@ -5144,7 +5144,6 @@ header .live-net-badge.fallback{background:#dc2626}
       const e = $(s);
       if (!e) return;
       let f = friendlyAiError(e.textContent);
-      if (window.__flowOwnFailed && Date.now() - window.__flowOwnFailed < 30000 && /check webhook\/openrouter/i.test(f)) f = "✅ Live AI chala (admin default). Aapka apna AI link nahi chala, Test dabakar dekho.";
       if (f !== e.textContent) e.textContent = f;
       paintLine(e);
     });
