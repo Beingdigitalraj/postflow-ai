@@ -1487,19 +1487,38 @@ async function callWebhookOrGemini(topic, lang, fmt) {
 
   if (hook && /^https:\/\//i.test(hook)) {
     try {
-      const res = await timedFetch(hook, {
-        redirect: 'follow',
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'generate', device: deviceId(), key: (state.license && state.license.key) || '', topic, lang: writeLang, writeLang, format: fmt, brand: 'Post Flow AI' })
-      }, 150000);
-      const raw = await res.text();
+      const payload = { action: 'generate', device: deviceId(), key: (state.license && state.license.key) || '', topic, lang: writeLang, writeLang, format: fmt, brand: 'Post Flow AI' };
+      const parseHookJson = (raw, status) => {
+        const trimmed = (raw || '').trim();
+        if (!trimmed || trimmed.startsWith('<')) {
+          throw new Error(`Server ne JSON ki jagah page bheja (HTTP ${status}). Deployment access "Anyone" aur permission check karo`);
+        }
+        return JSON.parse(trimmed);
+      };
       let d;
-      try { d = JSON.parse(raw); }
-      catch (x) { throw new Error(`Server ne JSON ki jagah page bheja (HTTP ${res.status}). Deployment access "Anyone" aur permission check karo`); }
-      if (d.ok && d.caption) {
+      try {
+        const res = await timedFetch(hook, {
+          redirect: 'follow',
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        }, 150000);
+        const raw = await res.text();
+        d = parseHookJson(raw, res.status);
+      } catch (postErr) {
+        const q = new URLSearchParams({ action: 'generate', prompt: `${topic} (${fmt}, ${writeLang})` });
+        const getRes = await timedFetch(hook + (hook.includes('?') ? '&' : '?') + q.toString(), { redirect: 'follow', cache: 'no-store' }, 150000);
+        const getRaw = await getRes.text();
+        d = parseHookJson(getRaw, getRes.status);
+      }
+      if (d.ok && d.status === 'ready' && !d.caption && !d.text && !d.content) {
+        throw new Error('Backend returned status=ready without generated text. Redeploy Code.js.');
+      }
+      const aiBody = d.caption || d.text || d.content || '';
+      if (d.ok && aiBody) {
+        const parsed = d.caption ? d : parseLabeledAiResponse(aiBody, fallback, 'Live AI');
         setLiveEngineBadge('online', '🟢 Live AI');
-        return { caption: d.caption, hashtags: d.hashtags || fallback.hashtags, videoPrompt: d.videoPrompt || fallback.videoPrompt, ads: d.ads || fallback.ads, source: 'Live AI + web research', live: true };
+        return { caption: parsed.caption || aiBody, hashtags: d.hashtags || parsed.hashtags || fallback.hashtags, videoPrompt: d.videoPrompt || parsed.videoPrompt || fallback.videoPrompt, ads: d.ads || parsed.ads || fallback.ads, source: 'Live AI + web research', live: true };
       }
       if (d.error === 'FREE_LIMIT' && state.plan !== 'free') d.error = 'Aapki paid key server par match nahi hui. Admin se isi UTR par key dobara banwao';
       if (d.error === 'FREE_LIMIT') { state.freeCount = FREE_TRY_LIMIT; saveState(); renderPanels(); openUpgradeModal('499'); }
