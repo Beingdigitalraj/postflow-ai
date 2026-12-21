@@ -22,22 +22,16 @@ function doPost(e) {
       return json({ ok: true, role: 'admin' });
     }
 
-    function callOpenRouterGenerate(payload) {
       const props = PropertiesService.getScriptProperties();
       const apiKey = String(
-        props.getProperty('OPENROUTER_API_KEY') ||
-        payload.openrouterKey ||
         payload.apiKey ||
         ''
       ).trim();
       if (!apiKey) {
-        return { ok: false, error: 'Missing OPENROUTER_API_KEY in ScriptProperties' };
       }
 
       const model = String(
         payload.model ||
-        props.getProperty('OPENROUTER_MODEL') ||
-        'openrouter/free'
       ).trim();
 
       const prompt = String(
@@ -58,7 +52,6 @@ function doPost(e) {
           ];
 
       try {
-        const res = UrlFetchApp.fetch('https://openrouter.ai/api/v1/chat/completions', {
           method: 'post',
           contentType: 'application/json',
           muteHttpExceptions: true,
@@ -82,7 +75,6 @@ function doPost(e) {
         } catch (parseErr) {
           return {
             ok: false,
-            error: 'OpenRouter returned non-JSON response',
             status: code,
             raw: rawText.slice(0, 400)
           };
@@ -91,7 +83,6 @@ function doPost(e) {
         if (code < 200 || code >= 300 || parsed.error) {
           return {
             ok: false,
-            error: (parsed.error && parsed.error.message) || ('OpenRouter HTTP ' + code),
             status: code,
             model: model
           };
@@ -108,7 +99,6 @@ function doPost(e) {
 
         return {
           ok: true,
-          provider: 'openrouter',
           model: parsed.model || model,
           content: content,
           text: content
@@ -116,13 +106,11 @@ function doPost(e) {
       } catch (err) {
         return {
           ok: false,
-          error: 'OpenRouter request failed: ' + (err && err.message ? err.message : String(err))
         };
       }
     }
 
     if (action === 'generate') {
-      const result = callOpenRouterGenerate(data);
       return json(result);
     }
 
