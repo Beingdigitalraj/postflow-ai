@@ -999,7 +999,7 @@ button:hover::after,.btn:hover::after,.card:hover::after,.hero-card:hover::after
       Connect your Google Apps Script Webhook URL (<code>/exec</code>) so live AI works for users via your sheet/script workflow, or enter an Gemini API key stored locally in your browser. Smart multi-language fallback runs automatically if needed.
     </p>
     <label for="webhookUrlInput">Google Apps Script / Automation Webhook URL (optional)</label>
-    <input type="url" id="webhookUrlInput" placeholder="https://script.google.com/macros/s/AKfycbyuo4j-mlfQ7Q86A7ED1NiwpDaoEWuDomeVIbCWjDrU4rVBT7XigHbrGT9TWl5VowTx/exec">
+    <input type="url" id="webhookUrlInput" placeholder="https://script.google.com/macros/s/AKfycbwqQfE-gl7Aak0HkXej9eJl_UDB0HTiKQjAJSUWz4GsDkPWYmoh4UiU1wUOGXWul98N/exec">
     <div class="row" style="margin-top:8px;">
       <button type="button" class="btn btn-sm" onclick="toggleAppsScriptGuide()">How to Get Webhook URL (Apps Script Code)</button>
       <button type="button" class="btn btn-sm" onclick="testLiveConnection(true)">🔌 Test Live Webhook / AI</button>
@@ -1021,7 +1021,7 @@ button:hover::after,.btn:hover::after,.card:hover::after,.hero-card:hover::after
     .setMimeType(ContentService.MimeType.JSON);
 }</code>
 3. Click <strong>Deploy</strong> &rarr; <strong>New deployment</strong> &rarr; Type: <strong>Web app</strong> &rarr; Execute as: <strong>Me</strong> &rarr; Who has access: <strong>Anyone</strong>.
-4. Copy the generated <code>https://script.google.com/macros/s/AKfycbyuo4j-mlfQ7Q86A7ED1NiwpDaoEWuDomeVIbCWjDrU4rVBT7XigHbrGT9TWl5VowTx/exec</code> URL and paste it above.</div>
+4. Copy the generated <code>https://script.google.com/macros/s/AKfycbwqQfE-gl7Aak0HkXej9eJl_UDB0HTiKQjAJSUWz4GsDkPWYmoh4UiU1wUOGXWul98N/exec</code> URL and paste it above.</div>
 
 
     <div class="row" style="margin-top:10px;">
@@ -1181,7 +1181,7 @@ button:hover::after,.btn:hover::after,.card:hover::after,.hero-card:hover::after
         <input type="password" id="adminGeminiInput" placeholder="AIzaSy... (server Script Properties me rakhein)">
 
         <label for="adminWebhookInput" style="margin-top:8px;">🔗 Webhook URL (Apps Script / n8n / Make)</label>
-        <input type="url" id="adminWebhookInput" placeholder="https://script.google.com/macros/s/AKfycbyuo4j-mlfQ7Q86A7ED1NiwpDaoEWuDomeVIbCWjDrU4rVBT7XigHbrGT9TWl5VowTx/exec">
+        <input type="url" id="adminWebhookInput" placeholder="https://script.google.com/macros/s/AKfycbwqQfE-gl7Aak0HkXej9eJl_UDB0HTiKQjAJSUWz4GsDkPWYmoh4UiU1wUOGXWul98N/exec">
 
         <div class="row" style="margin-top:10px;">
           <button type="button" class="btn btn-sm" onclick="saveAdminEngineSetup()">Save Admin AI &amp; Webhook</button>
@@ -1199,7 +1199,7 @@ button:hover::after,.btn:hover::after,.card:hover::after,.hero-card:hover::after
 const FREE_TRY_LIMIT = 10;
 const STORAGE_KEY = 'postflow_hutu_global_state_v2';
 const DEFAULT_GEMINI_KEY = '';
-const DEFAULT_HOOK = 'https://script.google.com/macros/s/AKfycbyuo4j-mlfQ7Q86A7ED1NiwpDaoEWuDomeVIbCWjDrU4rVBT7XigHbrGT9TWl5VowTx/exec';
+const DEFAULT_HOOK = 'https://script.google.com/macros/s/AKfycbwqQfE-gl7Aak0HkXej9eJl_UDB0HTiKQjAJSUWz4GsDkPWYmoh4UiU1wUOGXWul98N/exec';
 
 function flowAiHasGeminiKey() {
   try {
@@ -5203,7 +5203,7 @@ header .live-net-badge.fallback{background:#dc2626}
       const box = mkEl("div", "flow-connect");
       box.appendChild(mkEl("strong", "", "🔌 Apna AI connect karo (optional)"));
       box.appendChild(mkEl("p", "muted", "Apna Apps Script link jodo. Na chale to admin ka default AI chalega."));
-      const inp = mkEl("input"); inp.type = "url"; inp.placeholder = "https://script.google.com/macros/s/AKfycbyuo4j-mlfQ7Q86A7ED1NiwpDaoEWuDomeVIbCWjDrU4rVBT7XigHbrGT9TWl5VowTx/exec"; inp.value = getHook();
+      const inp = mkEl("input"); inp.type = "url"; inp.placeholder = "https://script.google.com/macros/s/AKfycbwqQfE-gl7Aak0HkXej9eJl_UDB0HTiKQjAJSUWz4GsDkPWYmoh4UiU1wUOGXWul98N/exec"; inp.value = getHook();
       const msg = mkEl("div", "", "");
       const say2 = t => { msg.textContent = t; };
       const row = mkEl("div", "row");

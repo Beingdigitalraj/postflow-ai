@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-DEP="AKfycbyuo4j-mlfQ7Q86A7ED1NiwpDaoEWuDomeVIbCWjDrU4rVBT7XigHbrGT9TWl5VowTx"
+DEP="AKfycbwqQfE-gl7Aak0HkXej9eJl_UDB0HTiKQjAJSUWz4GsDkPWYmoh4UiU1wUOGXWul98N"
 EXEC="https://script.google.com/macros/s/$DEP/exec"
 
 echo "Gemini key: https://aistudio.google.com/apikey"
