@@ -2304,20 +2304,39 @@ function deviceId() {
   return state.deviceId;
 }
 async function server(body) {
-  const activeHook = (localStorage.getItem('flowai_webhook_url') || localStorage.getItem('webhook_url') || document.getElementById('adminWebhookInput')?.value || document.getElementById('webhookUrlInput')?.value || DEFAULT_HOOK).trim(); if (!activeHook) throw new Error('No webhook configured'); let res;
+  const activeHook = (localStorage.getItem('flowai_webhook_url') || localStorage.getItem('webhook_url') || document.getElementById('adminWebhookInput')?.value || document.getElementById('webhookUrlInput')?.value || DEFAULT_HOOK).trim();
+  if (!activeHook) throw new Error('No webhook configured');
+
+  const parseJsonSafe = async (resp) => {
+    if (!resp || !resp.ok) return null;
+    const raw = await resp.text();
+    const trimmed = raw.trim();
+    if (!trimmed || trimmed.startsWith('<')) return null;
+    try { return JSON.parse(trimmed); } catch (_) { return null; }
+  };
+
+  let data = null;
   try {
-    res = await fetch(activeHook, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+    const res = await fetch(activeHook, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+    if (res.status !== 405) data = await parseJsonSafe(res);
   } catch (_) {
-    res = null;
+    data = null;
   }
-  if (!res || !res.ok || res.status === 405) {
+
+  if (!data) {
     const q = new URLSearchParams();
     if (body && body.action) q.set('action', String(body.action));
     if (body && body.prompt) q.set('prompt', String(body.prompt).slice(0, 1500));
     if (body && body.system) q.set('system', String(body.system).slice(0, 800));
-    res = await fetch(activeHook + (activeHook.includes('?') ? '&' : '?') + q.toString(), { cache: 'no-store' });
+    const getRes = await fetch(activeHook + (activeHook.includes('?') ? '&' : '?') + q.toString(), { cache: 'no-store' });
+    data = await parseJsonSafe(getRes);
+    if (!data) throw new Error('Apps Script returned non-JSON response');
   }
-  return res.json();
+
+  if (body && (body.action === 'generate' || body.action === 'gen') && data.ok && data.status === 'ready' && !data.text && !data.content) {
+    throw new Error('Backend returned status=ready without generated text. Redeploy Code.js.');
+  }
+  return data;
 }
 const say = (id, text) => { document.getElementById(id).textContent = text; };
 
