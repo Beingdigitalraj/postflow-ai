@@ -1,164 +1,124 @@
 function doGet(e) {
-  return json({
-    ok: true,
-    status: 'online',
-    service: 'Post Flow AI',
-    method: 'GET'
-  });
+  return handleRequest_(e, 'GET');
 }
 
 function doPost(e) {
+  return handleRequest_(e, 'POST');
+}
+
+function handleRequest_(e, method) {
+  var props = PropertiesService.getScriptProperties();
+  var p = (e && e.parameter) || {};
+  var body = {};
+
+  if (e && e.postData && e.postData.contents) {
+    try {
+      body = JSON.parse(e.postData.contents);
+    } catch (_) {
+      body = {};
+    }
+  }
+
+  var action = String(p.action || body.action || (method === 'GET' && p.prompt ? 'generate' : '') || '')
+    .trim()
+    .toLowerCase();
+
+  if (!action || action === 'admin' || action === 'ping' || action === 'health') {
+    var key = String(props.getProperty('GEMINI_API_KEY') || '').trim();
+    var model = String(props.getProperty('GEMINI_MODEL') || 'gemini-2.5-flash').trim();
+    return json({
+      ok: true,
+      service: 'postflow-ai',
+      provider: 'google-gemini',
+      keySet: Boolean(key),
+      model: model,
+      status: 'ready'
+    });
+  }
+
+  if (action === 'generate' || action === 'gen') {
+    var prompt = String(p.prompt || body.prompt || body.topic || body.text || '').trim();
+    var system = String(p.system || body.system || 'You are a concise, helpful content assistant for Post Flow AI.').trim();
+    var modelOverride = String(p.model || body.model || '').trim();
+    var temp = typeof body.temperature === 'number' ? body.temperature : 0.7;
+
+    if (!prompt) {
+      return json({ ok: false, error: 'Missing prompt for generate action' });
+    }
+
+    var res = callGemini_(prompt, system, modelOverride, temp, props);
+    return json(res);
+  }
+
+  return json({
+    ok: false,
+    error: 'Unknown action',
+    receivedAction: action
+  });
+}
+
+function callGemini_(prompt, system, modelOverride, temperature, props) {
   try {
-    const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : '{}';
-    const data = JSON.parse(raw);
-    const action = String(data.action || '').trim().toLowerCase();
+    var apiKey = String(props.getProperty('GEMINI_API_KEY') || '').trim();
+    var model = String(modelOverride || props.getProperty('GEMINI_MODEL') || 'gemini-2.5-flash').trim();
 
-    if (action === 'admin') {
-      const expected = PropertiesService.getScriptProperties().getProperty('ADMIN_PASS') || '';
-      const pass = String(data.pass || '');
-      if (!expected || pass !== expected) {
-        return json({ ok: false, error: 'Invalid admin password' });
+    if (!apiKey) {
+      return { ok: false, error: 'Missing GEMINI_API_KEY in Script Properties' };
+    }
+
+    var url = 'https://generativelanguage.googleapis.com/v1beta/models/' +
+      encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(apiKey);
+
+    var payload = {
+      contents: [
+        { role: 'user', parts: [{ text: prompt }] }
+      ],
+      generationConfig: {
+        temperature: temperature
       }
-      return json({ ok: true, role: 'admin' });
+    };
+
+    if (system) {
+      payload.systemInstruction = { parts: [{ text: system }] };
     }
 
-      const props = PropertiesService.getScriptProperties();
-      const apiKey = String(
-        payload.apiKey ||
-        ''
-      ).trim();
-      if (!apiKey) {
-      }
-
-      const model = String(
-        payload.model ||
-      ).trim();
-
-      const prompt = String(
-        payload.prompt ||
-        payload.topic ||
-        payload.text ||
-        ''
-      ).trim();
-      if (!prompt) {
-        return { ok: false, error: 'Missing prompt for generate action' };
-      }
-
-      const messages = Array.isArray(payload.messages) && payload.messages.length
-        ? payload.messages
-        : [
-            { role: 'system', content: String(payload.system || 'You are a concise, helpful content assistant for Post Flow AI.') },
-            { role: 'user', content: prompt }
-          ];
-
-      try {
-          method: 'post',
-          contentType: 'application/json',
-          muteHttpExceptions: true,
-          headers: {
-            'Authorization': 'Bearer ' + apiKey,
-            'HTTP-Referer': String(props.getProperty('APP_REFERER') || 'https://github.com/Beingdigitalraj/postflow-ai'),
-            'X-Title': 'Post Flow AI'
-          },
-          payload: JSON.stringify({
-            model: model,
-            messages: messages,
-            temperature: typeof payload.temperature === 'number' ? payload.temperature : 0.7
-          })
-        });
-
-        const code = res.getResponseCode();
-        const rawText = res.getContentText() || '';
-        let parsed = null;
-        try {
-          parsed = JSON.parse(rawText);
-        } catch (parseErr) {
-          return {
-            ok: false,
-            status: code,
-            raw: rawText.slice(0, 400)
-          };
-        }
-
-        if (code < 200 || code >= 300 || parsed.error) {
-          return {
-            ok: false,
-            status: code,
-            model: model
-          };
-        }
-
-        const content =
-          parsed &&
-          parsed.choices &&
-          parsed.choices[0] &&
-          parsed.choices[0].message &&
-          parsed.choices[0].message.content
-            ? String(parsed.choices[0].message.content)
-            : '';
-
-        return {
-          ok: true,
-          model: parsed.model || model,
-          content: content,
-          text: content
-        };
-      } catch (err) {
-        return {
-          ok: false,
-        };
-      }
-    }
-
-    if (action === 'generate') {
-      return json(result);
-    }
-
-    if (action === 'ping' || action === 'health') {
-      return json({
-        ok: true,
-        status: 'online',
-        service: 'Post Flow AI',
-        action: action
-      });
-    }
-
-    if (action === 'generate') {
-      const topic = String(data.topic || '').trim() || 'General Creator Topic';
-      const lang = String(data.lang || data.writeLang || 'Hindi').trim();
-      const fmt = String(data.format || 'Instagram Reel & Caption').trim();
-
-      return json({
-        ok: true,
-        caption: `${topic} — ${fmt} (${lang})`,
-        hashtags: '#PostFlowAI #Reels #ContentCreator',
-        videoPrompt: `9:16 vertical reel for ${topic} in ${lang}`,
-        ads: `Hook: ${topic}\nCTA: Save & share`
-      });
-    }
-
-    return json({
-      ok: false,
-      error: 'Unknown action',
-      receivedAction: action || null
+    var resp = UrlFetchApp.fetch(url, {
+      method: 'post',
+      contentType: 'application/json',
+      muteHttpExceptions: true,
+      payload: JSON.stringify(payload)
     });
+
+    var code = resp.getResponseCode();
+    var raw = resp.getContentText();
+    var data = {};
+    try {
+      data = JSON.parse(raw || '{}');
+    } catch (_) {
+      data = { raw: raw };
+    }
+
+    if (code < 200 || code >= 300) {
+      return { ok: false, error: 'Gemini HTTP ' + code, detail: data };
+    }
+
+    var parts = (((data.candidates || [])[0] || {}).content || {}).parts || [];
+    var text = parts.map(function (pt) { return pt && pt.text ? pt.text : ''; }).join('');
+
+    return {
+      ok: true,
+      provider: 'google-gemini',
+      model: model,
+      text: text,
+      content: text
+    };
   } catch (err) {
-    return json({
-      ok: false,
-      error: String(err && err.message ? err.message : err)
-    });
+    return { ok: false, error: String(err && err.message ? err.message : err) };
   }
 }
 
 function json(payload) {
   return ContentService
     .createTextOutput(JSON.stringify(payload))
-    .setMimeType(ContentService.MimeType.JSON);
-}
-
-
-function json(obj) {
-  return ContentService
-    .createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
 }
